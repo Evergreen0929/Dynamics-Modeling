@@ -139,6 +139,22 @@ How much there is to gain by fleeing well depends on the arena, and the map fore
 
 So whoever enters a brain has most to gain as the evader, and nobody has yet shown a chaser that catches sooner than "run at the other" in more than one arena. The 12 m Quad, where the exam is held, is one of the arenas that tell brains apart.
 
+**Language models in all nine arenas.** The exam is one arena. Three open models, as they were released, played the fixed rules in all nine, in both roles, from the first 16 of the starts above, everybody on the reference cerebellum (864 chases, in a world that waits).
+
+| brain | gains by fleeing (95 of 100) | and by chasing |
+|---|---|---|
+| Qwen3.8-27B | +7.7 s (+6.5 to +8.9) | +0.5 s (+0.1 to +0.9) |
+| Gemma 4 26B A4B | +5.4 s (+4.2 to +6.6) | −0.1 s (−0.4 to +0.1) |
+| gpt-oss-20b | +1.5 s (+0.5 to +2.5) | −1.0 s (−1.8 to −0.3) |
+| *the map-based MPC brain, from the same starts* | +7.8 s (+6.8 to +8.8) | +0.2 s (−0.6 to +0.9) |
+
+They split as the programs do: the seconds are won by fleeing. Qwen3.8 flees as well as the best program here. Over the nine arenas it also catches sooner than the fixed rules beyond chance, by half a second, which neither planning program does. The three models' mean gain by fleeing follows the moves that an ideal evader lasts less closely than the programs' does (rank correlation 0.58, p = 0.056). We had written down before the games that all three would gain by fleeing (they do), that this correlation would be 0.6 or more (it falls just short), and that none would catch sooner beyond chance (one does).
+
+```bash
+python benchmark/play.py --match qwen,rules --arena wct2016 --seeds 16 --from-seed 45000 --out runs/nine \
+    --player "qwen=command:python examples/openai_player.py --base-url http://127.0.0.1:8000/v1 --model Qwen3.8-27B"      # one arena, one model, both roles
+```
+
 ## On stairs, the body decides both roles
 
 On flat floors a better brain keeps an evader free for longer ([above](#where-a-better-brain-pays)). In [towns on a hillside](ARENAS.md#arenas-whose-ground-goes-up-and-down) it does not, so far. The planner and the map-based MPC brain played the fixed rules in twelve of them, in both roles, from the same 16 starts in each as the rules themselves, all robots on `wct_platforms`: 768 chases, in a world that waits.
