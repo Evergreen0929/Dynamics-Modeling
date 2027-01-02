@@ -155,7 +155,7 @@
   },
   "qwen38": {
    "name": "Qwen3.8-27B",
-   "settings": "`reasoning_effort` medium, sampling of the model's `generation_config.json` (temperature 1.0, top_p 0.95, top_k 20), at most 16384 output tokens an answer, thinking included; no tools, one model call per answer",
+   "settings": "`reasoning_effort` medium, sampling of the model's `generation_config.json` (temperature 1.0, top_p 0.95, top_k 20), at most 16384 output tokens an answer, thinking included; no tools, one model call per answer; in the camera track the turn's picture goes before the text of the same message",
    "source": "[Qwen](https://huggingface.co/Qwen/Qwen3.8-27B) ([Qwen Team, 2026a](docs/REFERENCES.md#qwen2026a)), open weights `Qwen/Qwen3.8-27B` at revision `1d4bf0f`, served in BF16 on two NVIDIA A100 by vLLM 0.30.0 ([Kwon et al., 2023](docs/REFERENCES.md#kwon2023)), called through [`examples/openai_player.py`](examples/openai_player.py)",
    "card": {
     "code": "Q38",
